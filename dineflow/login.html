@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول | DineFlow</title>
+<meta name="theme-color" content="#1e1b4a"><link rel="icon" href="assets/logo-mark.png"><link rel="apple-touch-icon" href="assets/logo-mark.png"><link rel="stylesheet" href="assets/style.css">
+<style>body{background:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.box{width:100%;max-width:410px}</style></head>
+<body>
+<div class="box">
+  <a href="index.html" style="display:flex;flex-direction:column;align-items:center;color:#fff;margin-bottom:20px"><span id="lg"></span><b style="font-size:26px;margin-top:8px" class="ltr">Dine<span class="accent">Flow</span></b></a>
+  <form class="card" id="f" style="padding:26px">
+    <h2 style="font-size:22px">تسجيل الدخول</h2><p class="mut">لوحة المطعم أو لوحة الإدارة</p>
+    <label>اسم المستخدم</label><input name="login" autocomplete="username" required dir="ltr">
+    <label>كلمة المرور</label><input name="pass" type="password" autocomplete="current-password" required dir="ltr">
+    <button class="btn block lg" style="margin-top:18px">دخول</button>
+    <p style="text-align:center;margin-top:16px" class="mut">ما عندك حساب؟ <a href="signup.html" class="bold accent">سجّل مطعمك مجاناً</a></p>
+  </form>
+</div>
+<script src="boot.js"></script>
+<script src="assets/common.js"></script>
+<script>
+$('#lg').innerHTML = logoSVG(130, true);
+api('/api/me', { noRedirect: true }).then((m) => (location.href = m.user.role === 'superadmin' ? 'admin.html' : 'app.html')).catch(() => {});
+$('#f').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await act(() => api('/api/auth/login', { body: formData(e.target), noRedirect: true }));
+  location.href = r.role === 'superadmin' ? 'admin.html' : 'app.html';
+};
+</script>
+</body></html>

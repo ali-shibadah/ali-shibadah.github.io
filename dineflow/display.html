@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شاشة الأدوار | DineFlow</title>
+<link rel="icon" href="assets/logo-mark.png"><link rel="apple-touch-icon" href="assets/logo-mark.png"><link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:var(--navy);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:3vh 4vw}
+header{display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:4.5vh}
+.clock{font-size:4vh;color:#c9c6ee;direction:ltr}
+.main2{flex:1;display:grid;grid-template-columns:1.3fr 1fr;gap:3vw;margin-top:3vh;min-height:0}
+.box{background:rgba(255,255,255,.06);border-radius:3vh;padding:3vh;display:flex;flex-direction:column;min-height:0}
+.box h2{font-size:3.4vh;color:#c9c6ee;margin-bottom:2vh}
+.called{display:flex;flex-wrap:wrap;gap:2vh;align-content:flex-start}
+.called div{background:var(--cyan);color:var(--navy);font-weight:800;font-size:11vh;padding:1vh 4vh;border-radius:2.5vh;direction:ltr;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.next{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6vh}
+.next div{background:rgba(255,255,255,.1);font-size:6vh;font-weight:800;text-align:center;padding:1.2vh;border-radius:2vh;direction:ltr}
+footer{display:flex;justify-content:space-between;color:#a9a6d6;font-size:2.4vh;margin-top:2vh}
+</style></head>
+<body>
+<header><h1 id="n">...</h1><div class="clock" id="clk"></div></header>
+<div class="main2">
+  <div class="box"><h2>🔔 تفضلوا للاستقبال</h2><div class="called" id="c"></div></div>
+  <div style="display:flex;flex-direction:column;gap:3vh;min-height:0"><div class="box"><h2>الأرقام القادمة</h2><div class="next" id="x"></div></div><div id="ads" style="flex:1;min-height:0"></div></div>
+</div>
+<footer><span>امسح رمز الـQR عند الباب لأخذ رقمك</span><span id="w"></span><span class="ltr">DineFlow by AL-THAKAA</span></footer>
+<script src="boot.js"></script>
+<script src="assets/common.js"></script>
+<script>
+const slug = new URLSearchParams(location.search).get('r') || 'alreef'; let prev = '', adsKey = '';
+setInterval(() => ($('#clk').textContent = new Date().toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' })), 1000);
+function ding() { try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; o.connect(g); g.connect(c.destination); g.gain.value = .3; o.start(); o.stop(c.currentTime + .5); } catch (e) {} }
+async function load() {
+  try {
+    const d = await api('/api/p/' + slug + '/board');
+    $('#n').textContent = d.name;
+    $('#c').innerHTML = d.called.length ? d.called.map((t) => `<div>${esc(t)}</div>`).join('') : '<p style="font-size:3vh;color:#a9a6d6">—</p>';
+    $('#x').innerHTML = d.next.map((t) => `<div>${esc(t)}</div>`).join('');
+    $('#w').textContent = 'بالانتظار: ' + d.waiting;
+    const ak = JSON.stringify(d.ads); if (ak !== adsKey) { adsKey = ak; adCarousel($('#ads'), d.ads, { interval: 7000, tv: true }); }
+    const k = d.called.join(','); if (k && k !== prev && d.called.some((t) => !prev.split(',').includes(t))) ding(); prev = k;
+  } catch (e) { $('#c').innerHTML = `<p style="font-size:3vh">${esc(e.message)}</p>`; }
+}
+load(); setInterval(load, 5000);
+</script>
+</body></html>

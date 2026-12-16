@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سجّل مطعمك | DineFlow</title>
+<meta name="theme-color" content="#1e1b4a"><link rel="icon" href="assets/logo-mark.png"><link rel="apple-touch-icon" href="assets/logo-mark.png"><link rel="stylesheet" href="assets/style.css">
+<style>body{background:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.box{width:100%;max-width:520px}</style></head>
+<body>
+<div class="box">
+  <a href="index.html" style="display:flex;gap:10px;align-items:center;justify-content:center;color:#fff;margin-bottom:18px"><span id="lg"></span><b style="font-size:24px" class="ltr">Dine<span class="accent">Flow</span></b></a>
+  <form class="card" id="f" style="padding:26px">
+    <h2 style="font-size:22px">سجّل مطعمك — تجربة مجانية <span id="td">14</span> يوم</h2>
+    <p class="mut">بدون أي دفع الآن. تقدر تبدأ تستقبل الزبائن خلال دقائق.</p>
+    <label>اسم المطعم</label><input name="restaurant" required>
+    <div class="grid g2" style="gap:10px">
+      <div><label>اسم صاحب المطعم</label><input name="owner_name" required></div>
+      <div><label>رقم الهاتف</label><input name="phone" type="tel" inputmode="tel" required></div>
+    </div>
+    <div class="grid g2" style="gap:10px">
+      <div><label>المدينة</label><input name="city" value="النجف"></div>
+      <div><label>الباقة</label><select name="plan" id="plan"></select></div>
+    </div>
+    <div class="grid g2" style="gap:10px">
+      <div><label>اسم المستخدم (إنجليزي)</label><input name="login" required dir="ltr" placeholder="alreef" autocomplete="username"></div>
+      <div><label>كلمة المرور</label><input name="pass" type="password" required minlength="6" dir="ltr" autocomplete="new-password"></div>
+    </div>
+    <button class="btn cyan block lg" style="margin-top:18px">إنشاء الحساب والبدء</button>
+    <p style="text-align:center;margin-top:14px" class="mut">عندك حساب؟ <a href="login.html" class="bold accent">تسجيل الدخول</a></p>
+  </form>
+</div>
+<script src="boot.js"></script>
+<script src="assets/common.js"></script>
+<script>
+$('#lg').innerHTML = logoSVG(42);
+const want = new URLSearchParams(location.search).get('plan');
+api('/api/plans').then((d) => {
+  $('#td').textContent = d.trial_days;
+  $('#plan').innerHTML = d.plans.map((p) => `<option value="${p.code}" ${p.code === want ? 'selected' : ''}>${esc(p.name)} — ${fmt(p.price)} د.ع</option>`).join('');
+});
+$('#f').onsubmit = async (e) => {
+  e.preventDefault();
+  const b = formData(e.target);
+  await act(() => api('/api/auth/signup', { body: { ...b, slug_hint: b.login }, noRedirect: true }));
+  location.href = 'app.html?welcome=1';
+};
+</script>
+</body></html>
