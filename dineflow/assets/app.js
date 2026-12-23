@@ -78,7 +78,7 @@ async function loadHome(first) {
     <div class="card"><div class="row between"><h3>🎫 قائمة الانتظار</h3><a class="small accent bold" href="#" id="hist">سجل اليوم</a></div><div id="ql"></div></div>
     <div>
       <div class="card"><h3>🪑 الطاولات</h3><div class="tgrid" id="tg"></div>
-        <div class="row small mut" style="margin-top:10px"><span>🟢 فارغة</span><span>🔴 مشغولة</span><span>🟠 محجوزة</span><span>— اضغط على الطاولة لتغيير حالتها</span></div></div>
+        <div class="row small mut" style="margin-top:10px"><span>🟢 فارغة</span><span>🔴 مشغولة</span><span>🔵 محجوزة</span><span>— اضغط على الطاولة لتغيير حالتها</span></div></div>
       <div class="card" style="margin-top:18px"><h3>📅 حجوزات اليوم</h3><div id="rl"></div></div>
     </div>
   </div>`;
@@ -481,7 +481,7 @@ function resizeImage(file, max = 1280) {
   });
 }
 function adForm() {
-  const COLORS = ['#1a1e2b', '#07b6d5', '#16a34a', '#dc2626', '#d97706', '#7c3aed', '#db2777', '#0f172a'];
+  const COLORS = ['#1a1e2b', '#07b6d5', '#16a34a', '#dc2626', '#2563eb', '#7c3aed', '#db2777', '#0f172a'];
   let color = COLORS[0], image = null;
   const m = modal(`<h2>إعلان جديد</h2><p class="mut small">صورة بمقاس عرضي (16:9) تعطي أفضل نتيجة. بدون صورة يظهر الإعلان كنص على لون.</p><form id="f">
     <label>الصورة (اختياري)</label><input type="file" accept="image/*" id="img">
