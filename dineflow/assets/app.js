@@ -481,7 +481,7 @@ function resizeImage(file, max = 1280) {
   });
 }
 function adForm() {
-  const COLORS = ['#1b1813', '#07b6d5', '#16a34a', '#dc2626', '#d97706', '#7c3aed', '#db2777', '#0f172a'];
+  const COLORS = ['#1a1e2b', '#07b6d5', '#16a34a', '#dc2626', '#d97706', '#7c3aed', '#db2777', '#0f172a'];
   let color = COLORS[0], image = null;
   const m = modal(`<h2>إعلان جديد</h2><p class="mut small">صورة بمقاس عرضي (16:9) تعطي أفضل نتيجة. بدون صورة يظهر الإعلان كنص على لون.</p><form id="f">
     <label>الصورة (اختياري)</label><input type="file" accept="image/*" id="img">

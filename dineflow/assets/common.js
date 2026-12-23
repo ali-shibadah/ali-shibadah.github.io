@@ -73,7 +73,7 @@ function adCarousel(el, ads, { interval = 4500, tv = false } = {}) {
   el.style.display = '';
   el.className = 'ads' + (tv ? ' tv' : '');
   const slide = (a) => {
-    const bg = a.image ? `background-image:url('${encodeURI(a.image)}')` : `background-color:${a.color || '#1b1813'}`;
+    const bg = a.image ? `background-image:url('${encodeURI(a.image)}')` : `background-color:${a.color || '#1a1e2b'}`;
     const inner = `${a.title ? `<h4>${esc(a.title)}</h4>` : ''}${a.subtitle ? `<p>${esc(a.subtitle)}</p>` : ''}${a.link ? '<span class="go">التفاصيل ←</span>' : ''}`;
     return a.link ? `<a class="slide ${a.image ? 'img' : 'txt'}" style="${bg}" href="${esc(a.link)}" rel="noopener">${inner}</a>`
       : `<div class="slide ${a.image ? 'img' : 'txt'}" style="${bg}">${inner}</div>`;

@@ -40,7 +40,7 @@
   // شريط النسخة التجريبية
   document.addEventListener('DOMContentLoaded', () => {
     const bar = document.createElement('div');
-    bar.style.cssText = 'position:fixed;bottom:84px;left:8px;z-index:9999;background:linear-gradient(135deg,#f6e3a1,#d4af37 45%,#a37d22);color:#1e1b4a;font:700 12px Tajawal,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:rtl;cursor:pointer;max-width:calc(100vw - 16px)';
+    bar.style.cssText = 'position:fixed;bottom:84px;left:8px;z-index:9999;background:linear-gradient(135deg,#ff6b6b,#ef4444 50%,#c92a2a);color:#fff;font:700 12px Tajawal,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:rtl;cursor:pointer;max-width:calc(100vw - 16px)';
     bar.innerHTML = '🧪 نسخة تجريبية';
     let open = false;
     bar.onclick = () => {
