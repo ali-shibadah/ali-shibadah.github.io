@@ -40,7 +40,7 @@ V.dash = async () => {
   const totalSubs = s.plans.reduce((a, p) => a + p.active, 0) || 1;
   $('#view').innerHTML = topbar('الداشبورد', `<button class="btn cyan" id="na">+ مطعم جديد</button>`) + `
   <div class="grid g4">
-    <div class="stat" style="background:var(--navy);color:#fff;border:0"><div class="v" style="color:#fff">${fmt(s.mrr)}</div><div class="l" style="color:#c9c6ee">الإيراد الشهري المتكرر (MRR) د.ع</div><div class="d" style="color:var(--cyan)">سنوياً: ${fmt(s.arr)} د.ع</div></div>
+    <div class="stat" style="background:var(--navy);color:#fff;border:0"><div class="v" style="color:#fff">${fmt(s.mrr)}</div><div class="l" style="color:var(--mut2)">الإيراد الشهري المتكرر (MRR) د.ع</div><div class="d" style="color:var(--cyan)">سنوياً: ${fmt(s.arr)} د.ع</div></div>
     <div class="stat"><div class="v">${fmt(s.revenue_month)}</div><div class="l">المحصّل هذا الشهر (د.ع)</div><div class="d mut">الإجمالي: ${fmt(s.revenue_total)}</div></div>
     <div class="stat"><div class="v">${s.counts.active}</div><div class="l">مطاعم مشتركة</div><div class="d mut">من أصل ${s.counts.total} حساب</div></div>
     <div class="stat"><div class="v">${s.conversion}%</div><div class="l">التحويل من تجربة إلى اشتراك</div></div>

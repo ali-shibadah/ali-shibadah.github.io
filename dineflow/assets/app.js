@@ -13,10 +13,10 @@ async function boot() {
   if (ME.user.role === 'superadmin') return (location.href = 'admin.html');
   $('#lg').innerHTML = logoSVG(38);
   $('#sb-name').textContent = ME.restaurant.name;
-  $('#sb-user').innerHTML = `👤 ${esc(ME.user.name)} <span class="badge" style="background:rgba(255,255,255,.1);color:#c9c6ee">${isOwner() ? 'صاحب المطعم' : 'موظف'}</span>`;
+  $('#sb-user').innerHTML = `👤 ${esc(ME.user.name)} <span class="badge" style="background:rgba(255,255,255,.1);color:var(--mut2)">${isOwner() ? 'صاحب المطعم' : 'موظف'}</span>`;
   const items = NAV();
   $('#nav').innerHTML = items.map(([k, i, l]) => `<a class="nav" href="#${k}" data-k="${k}">${i} ${l}</a>`).join('') +
-    (ME.branches.length > 1 ? `<div style="margin-top:14px;padding:0 8px"><label style="color:#c9c6ee">الفرع</label><select id="br">${ME.branches.map((b) => `<option value="${b.id}" ${b.id === ME.restaurant.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></div>` : '');
+    (ME.branches.length > 1 ? `<div style="margin-top:14px;padding:0 8px"><label style="color:var(--mut2)">الفرع</label><select id="br">${ME.branches.map((b) => `<option value="${b.id}" ${b.id === ME.restaurant.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></div>` : '');
   $('#bnav').innerHTML = items.slice(0, 5).map(([k, i, l]) => `<a href="#${k}" data-k="${k}"><span class="i">${i}</span>${l}</a>`).join('');
   $('#br') && ($('#br').onchange = async (e) => { await api('/api/r/switch/' + e.target.value, { body: {} }); location.reload(); });
   $('#lo').onclick = $('#mlo').onclick = async (e) => { e.preventDefault(); await api('/api/auth/logout', { body: {} }); location.href = 'login.html'; };
@@ -106,7 +106,7 @@ function qItem(x) {
 }
 function rItem(r) {
   const st = { pending: ['بانتظار التأكيد', 'b-warn'], confirmed: ['مؤكد', 'b-cyan'], arrived: ['وصل', 'b-ok'], noshow: ['لم يحضر', 'b-bad'], cancelled: ['ملغي', 'b-bad'] }[r.status];
-  return `<div class="qitem"><div class="tk" style="font-size:14px;background:var(--cyan-l);color:var(--navy)">${fTime(r.at)}</div>
+  return `<div class="qitem"><div class="tk" style="font-size:14px;background:var(--cyan-l);color:var(--strong)">${fTime(r.at)}</div>
     <div class="grow">${r.kind === 'event' ? `<span class="badge b-navy">🎉 ${esc(r.occasion)}</span> ` : ''}<b>${esc(r.name)}</b> <span class="badge">${r.party} 👤</span> <span class="badge ${st[1]}">${st[0]}</span>
     ${r.kind === 'event' && r.deposit ? `<span class="badge ${r.deposit_status === 'paid' ? 'b-ok' : r.deposit_status === 'refunded' ? '' : 'b-warn'}">عربون ${iqd(r.deposit)}: ${{ paid: 'مدفوع', unpaid: 'غير مدفوع', refunded: 'مسترجع', none: '—' }[r.deposit_status]}</span>` : ''}
     <div class="small mut"><span class="ltr">${esc(r.phone || '')}</span>${r.note ? ' • ' + esc(r.note) : ''}</div></div>
@@ -353,7 +353,7 @@ function ostBadge(s) { const m = { new: ['جديد', 'b-bad'], preparing: ['تح
 function oCard(o) {
   const next = { new: [['preparing', 'قبول وبدء التحضير', 'cyan']], preparing: [[o.type === 'delivery' ? 'out' : 'ready', o.type === 'delivery' ? '🛵 خرج للتوصيل' : '✅ جاهز', 'ok']], ready: [['done', o.type === 'table' ? 'تم التقديم' : 'تم التسليم', '']], out: [['done', 'تم التوصيل', '']] }[o.status] || [];
   const msg = o.status === 'ready' ? `مرحباً ${o.name}، طلبك رقم ${o.number} من ${ME.restaurant.name} جاهز للاستلام 🎉` : `مرحباً ${o.name}، طلبك رقم ${o.number} من ${ME.restaurant.name} بالطريق إليك 🛵`;
-  return `<div class="qitem" style="flex-direction:column;align-items:stretch;gap:8px;${o.status === 'new' ? 'border-color:var(--bad);background:#fff7f7' : ''}">
+  return `<div class="qitem" style="flex-direction:column;align-items:stretch;gap:8px;${o.status === 'new' ? 'border-color:var(--bad);background:var(--card)7f7' : ''}">
     <div class="row between"><b class="ltr" style="font-size:20px">#${esc(o.number)}</b><span class="badge b-navy">${OTYPE[o.type]}${o.table_name ? ' • ' + esc(o.table_name) : ''}</span><span class="small mut">${ago(o.created_at)}</span></div>
     <div style="font-size:15px">${o.items.map((l) => `<div><b>${l.qty}×</b> ${esc(l.name)}${l.note ? ` <span class="small" style="color:var(--bad)">(${esc(l.note)})</span>` : ''}</div>`).join('')}</div>
     ${o.note ? `<div class="small" style="background:var(--warn-l);padding:6px 10px;border-radius:8px">📝 ${esc(o.note)}</div>` : ''}
@@ -374,7 +374,7 @@ VIEWS.menu = async () => {
   ${groups.map(([c, list], gi) => `<div class="card" style="margin-bottom:14px"><div class="row between"><h3 style="margin:0">${esc(c.name)} <span class="badge">${list.length}</span></h3>
     ${own && c.id ? `<div class="row" style="gap:6px"><button class="btn ghost sm" data-cm="${c.id}" data-d="-1" ${gi === 0 ? 'disabled' : ''}>▲</button><button class="btn ghost sm" data-cm="${c.id}" data-d="1">▼</button><button class="btn ghost sm" data-cr="${c.id}">✏️</button><button class="btn ghost sm" data-cx="${c.id}">🗑</button></div>` : ''}</div>
     ${list.map((it) => `<div class="adrow ${it.available ? '' : 'off'}" style="margin-top:10px"><div class="pv" style="width:64px;aspect-ratio:1;${it.image ? `background-image:url('${encodeURI(it.image)}')` : 'background:var(--cyan-l);font-size:24px'}">${it.image ? '' : '🍽️'}</div>
-      <div class="grow" style="min-width:0"><b>${esc(it.name)}</b> <span class="bold" style="color:var(--navy)">${iqd(it.price)}</span><div class="small mut">${esc(it.description || '')}</div></div>
+      <div class="grow" style="min-width:0"><b>${esc(it.name)}</b> <span class="bold" style="color:var(--strong)">${iqd(it.price)}</span><div class="small mut">${esc(it.description || '')}</div></div>
       <div class="row" style="gap:6px"><span class="small mut">${it.available ? 'متوفر' : 'نفد'}</span><label class="switch" style="margin:0"><input type="checkbox" data-av="${it.id}" ${it.available ? 'checked' : ''}><span></span></label>
       ${own ? `<button class="btn ghost sm" data-im="${it.id}" data-d="-1">▲</button><button class="btn ghost sm" data-ie="${it.id}">✏️</button><button class="btn ghost sm" data-ix="${it.id}">🗑</button>` : ''}</div></div>`).join('') || '<div class="empty">لا توجد أصناف</div>'}</div>`).join('') || '<div class="card empty">ابدأ بإضافة قسم (مثل: المشويات، المشروبات) ثم أضف الأصناف.</div>'}`;
   const cat = (c) => { const x = modal(`<h2>${c ? 'تعديل القسم' : 'قسم جديد'}</h2><form id="f"><input name="name" required value="${esc(c?.name || '')}" placeholder="مثلاً: المشويات"><div class="acts"><button class="btn cyan">حفظ</button><button type="button" class="btn ghost" data-close>إلغاء</button></div></form>`);
@@ -481,7 +481,7 @@ function resizeImage(file, max = 1280) {
   });
 }
 function adForm() {
-  const COLORS = ['#1e1b4a', '#07b6d5', '#16a34a', '#dc2626', '#d97706', '#7c3aed', '#db2777', '#0f172a'];
+  const COLORS = ['#1b1813', '#07b6d5', '#16a34a', '#dc2626', '#d97706', '#7c3aed', '#db2777', '#0f172a'];
   let color = COLORS[0], image = null;
   const m = modal(`<h2>إعلان جديد</h2><p class="mut small">صورة بمقاس عرضي (16:9) تعطي أفضل نتيجة. بدون صورة يظهر الإعلان كنص على لون.</p><form id="f">
     <label>الصورة (اختياري)</label><input type="file" accept="image/*" id="img">
@@ -514,7 +514,7 @@ VIEWS.billing = async () => {
     ${b.pending ? `<div class="banner info" style="margin:0">⏳ لديك طلب قيد المراجعة — سنتواصل معك قريباً</div>` : ''}</div></div>
   <div class="grid g3">${b.plans.map((p) => `<div class="card" style="${p.code === a.plan ? 'border:2px solid var(--cyan)' : ''}">
     <div class="row between"><b style="font-size:19px">${esc(p.name)}</b>${p.code === a.plan ? '<span class="badge b-cyan">الحالية</span>' : ''}</div>
-    <div style="font-size:28px;font-weight:800;color:var(--navy)">${fmt(p.price)} <span class="small mut">د.ع/شهر</span></div>
+    <div style="font-size:28px;font-weight:800;color:var(--strong)">${fmt(p.price)} <span class="small mut">د.ع/شهر</span></div>
     <div class="small mut" style="margin:8px 0 14px;line-height:1.9">${p.max_branches > 1 ? p.max_branches + ' فروع' : 'فرع واحد'} • ${p.max_tables ? p.max_tables + ' طاولة' : 'طاولات غير محدودة'} • ${p.max_staff ? p.max_staff + ' موظف' : 'موظفين غير محدود'}<br>
     ${['reports:التقارير', 'whatsapp:واتساب', 'display:شاشة الأدوار', 'ordering:المنيو والطلبات', 'delivery:الاستلام والتوصيل', 'events:المناسبات', 'loyalty:الولاء والحملات', 'feedback:التقييمات'].map((x) => { const [k, l] = x.split(':'); return (p[k] ? '✓ ' : '✕ ') + l; }).join(' • ')}</div>
     <button class="btn ${p.code === a.plan ? '' : 'cyan'} block" data-plan="${p.code}">${p.code === a.plan ? (a.state === 'active' ? 'تجديد' : 'اشترك') : 'اختر هذه الباقة'}</button></div>`).join('')}</div>

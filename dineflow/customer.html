@@ -1,49 +1,49 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DineFlow</title>
-<meta name="theme-color" content="#1e1b4a"><link rel="icon" href="assets/logo-mark.png"><link rel="apple-touch-icon" href="assets/logo-mark.png"><link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#0d0b08"><link rel="icon" href="assets/logo-mark.png"><link rel="apple-touch-icon" href="assets/logo-mark.png"><link rel="stylesheet" href="assets/style.css">
 <style>
 body{background:var(--navy);min-height:100vh}
 .wrap{max-width:480px;margin:0 auto;padding:22px 16px 110px}
 .hd{color:#fff;text-align:center;padding:16px 0 22px}
 .hd h1{font-size:26px}
-.pane{background:#fff;border-radius:22px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
-.big{font-size:64px;font-weight:800;color:var(--navy);line-height:1.1;direction:ltr}
+.pane{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.big{font-size:64px;font-weight:800;color:var(--strong);line-height:1.1;direction:ltr}
 .tkbox{border:2px dashed var(--line);border-radius:18px;padding:20px;text-align:center;margin:14px 0}
-.tkbox.call{border:0;background:var(--cyan);color:var(--navy);animation:pulse 1.4s infinite}
-.tkbox.call .big{color:var(--navy)}
-@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(7,182,213,.25)}}
+.tkbox.call{border:0;background:var(--cyan);color:var(--on-gold);animation:pulse 1.4s infinite}
+.tkbox.call .big{color:var(--on-gold)}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(212,175,55,.25)}}
 .stars{display:flex;gap:8px;justify-content:center;direction:ltr}
 .stars button{font-size:38px;background:none;border:0;cursor:pointer;filter:grayscale(1);opacity:.4}
 .stars button.on{filter:none;opacity:1}
 .party{display:flex;gap:8px;flex-wrap:wrap}
-.party button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
-.party button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.pw{color:#a9a6d6;text-align:center;font-size:13px;margin-top:20px}
+.party button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.party button.on{background:var(--cyan);color:var(--on-gold);border-color:var(--cyan)}
+.pw{color:var(--mut2);text-align:center;font-size:13px;margin-top:20px}
 .pw b{color:#fff}
-.menu-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:right;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer}
+.menu-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;margin-top:10px;cursor:pointer}
 .menu-btn .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--cyan-l)}
 .menu-btn b{display:block;font-size:17px}.menu-btn span{font-size:13px;color:var(--mut)}
-.menu-btn.hi{background:var(--navy);color:#fff;border-color:var(--navy)}.menu-btn.hi span{color:#c9c6ee}.menu-btn.hi .ic{background:var(--cyan)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:#fff;z-index:5;scrollbar-width:none}
+.menu-btn.hi{background:var(--gold-grad);color:var(--on-gold);border-color:var(--cyan)}.menu-btn.hi span{color:rgba(20,17,11,.7)}.menu-btn.hi .ic{background:rgba(20,17,11,.12)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--card);z-index:5;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-weight:700;cursor:pointer;font-size:14px}
-.cats button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cats button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 15px;font-weight:700;cursor:pointer;font-size:14px}
+.cats button.on{background:var(--cyan);color:var(--on-gold);border-color:var(--cyan)}
 .mi{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .mi .ph{width:78px;height:78px;border-radius:14px;background:var(--cyan-l) center/cover;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px}
-.mi .pr{color:var(--navy);font-weight:800;font-size:15px}
+.mi .pr{color:var(--strong);font-weight:800;font-size:15px}
 .step{display:flex;align-items:center;gap:8px;direction:ltr}
 .step button{width:34px;height:34px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
-.step button.m{background:var(--bg);color:var(--navy)}
+.step button.m{background:var(--bg);color:var(--strong)}
 .step b{min-width:18px;text-align:center}
-.cartbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;background:var(--cyan);color:var(--navy);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;z-index:50;border:0;font-size:16px}
-.seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-weight:700;cursor:pointer}
-.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cartbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;background:var(--gold-grad);color:var(--on-gold);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;z-index:50;border:0;font-size:16px}
+.seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--cyan);color:var(--on-gold);border-color:var(--cyan)}
 .trk{display:flex;justify-content:space-between;margin:18px 0 8px;position:relative}
 .trk:before{content:"";position:absolute;top:15px;right:8%;left:8%;height:3px;background:var(--line)}
 .trk div{position:relative;text-align:center;flex:1;font-size:12px;color:var(--mut)}
 .trk i{display:flex;width:32px;height:32px;border-radius:50%;background:var(--line);margin:0 auto 6px;align-items:center;justify-content:center;font-style:normal;color:#fff;font-weight:800}
-.trk div.on{color:var(--navy);font-weight:700}.trk div.on i{background:var(--cyan);color:var(--navy)}
+.trk div.on{color:var(--strong);font-weight:700}.trk div.on i{background:var(--cyan);color:var(--on-gold)}
 .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
 .stamps span{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
 .stamps span.on{border:0;background:var(--cyan)}
@@ -53,7 +53,7 @@ body{background:var(--navy);min-height:100vh}
 </style></head>
 <body>
 <div class="wrap">
-  <div class="hd"><h1 id="rname">...</h1><div id="rsub" style="color:#c9c6ee"></div></div>
+  <div class="hd"><h1 id="rname">...</h1><div id="rsub" style="color:var(--mut2)"></div></div>
   <div id="ads" style="display:none;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.25)"></div>
   <div class="pane" id="v"><div class="spin"></div></div>
   <div class="pw" style="display:flex;align-items:center;justify-content:center;gap:8px"><img src="assets/logo-mark.png" alt="" width="26" height="26" style="border-radius:7px"><span>نظام <b class="ltr">DineFlow</b> من شركة الذكاء للحلول البرمجية</span></div>
@@ -300,7 +300,7 @@ async function track() {
     const ev = t.type === 'event';
     const dep = { unpaid: ['العربون غير مدفوع', 'b-warn'], paid: ['العربون مدفوع ✅', 'b-ok'], refunded: ['العربون مسترجع', 'b-navy'] }[t.deposit_status];
     $('#v').innerHTML = `<div style="text-align:center"><h2 style="font-size:20px">${ev ? '🎉 حجز ' + esc(t.occasion) : 'حجزك'}</h2>
-      <div class="tkbox"><div dir="ltr" style="font-size:30px;font-weight:800;color:var(--navy)">${fTime(t.at)}</div><div class="bold">${fDate(t.at)}</div>
+      <div class="tkbox"><div dir="ltr" style="font-size:30px;font-weight:800;color:var(--strong)">${fTime(t.at)}</div><div class="bold">${fDate(t.at)}</div>
       <div class="mut">${esc(t.name)} • ${t.party} ${ev ? 'ضيف' : 'أشخاص'}</div></div><span class="badge ${st[1]}" style="font-size:15px">${st[0]}</span>
       ${ev && dep ? `<div style="margin-top:10px"><span class="badge ${dep[1]}" style="font-size:14px">${dep[0]} • ${iqd(t.deposit)}</span></div>
         ${t.deposit_status === 'unpaid' ? `<p class="small mut" style="margin-top:8px">${esc(t.deposit_note || 'لتثبيت الحجز ادفع العربون في المطعم')}${t.phone ? ` • هاتف المطعم: <span class="ltr">${esc(t.phone)}</span>` : ''}</p>` : ''}` : ''}
