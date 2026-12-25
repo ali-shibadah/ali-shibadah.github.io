@@ -45,7 +45,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff14;color:#fff;outline:none}
     <span>الذكاء<small>للحلول البرمجية</small></span>
   </a>
   <nav aria-label="أقسام الموقع">
-    <a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#sectors">لمن نعمل</a><a href="#method">طريقة العمل</a><a href="#showroom">المعرض</a><a href="#partners">شركاؤنا</a><a href="#contact">تواصل معنا</a>
+    <a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#sectors">لمن نعمل</a><a href="#method">طريقة العمل</a><a href="#showroom">المعرض</a><a href="#catalog">الكتالوج</a><a href="#partners">شركاؤنا</a><a href="#contact">تواصل معنا</a>
   </nav>
 </div></header>
 
@@ -190,6 +190,30 @@ nav a:hover,nav a:focus-visible{background:#ffffff14;color:#fff;outline:none}
     <h2>معرض الشركة</h2>
     <p class="lead">زورونا في معرضنا بالنجف لمشاهدة الأجهزة على أرض الواقع: ألواح وبطاريات ومنظومات الطاقة الشمسية، كاميرات المراقبة وأجهزة التسجيل، أنظمة إنذار الحريق، البوابات الإلكترونية، وأجهزة المنزل الذكي، مع شرح مباشر من فريقنا الفني.</p>
     <div class="btns" style="margin-top:22px"><a class="btn" href="#contact">موقع المعرض</a></div>
+  </div>
+</div></section>
+
+<style>
+.cat .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.cover{display:block;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);border:1px solid var(--line);transform:rotate(-2deg);transition:transform .3s}
+.cover:hover,.cover:focus-visible{transform:rotate(0)}
+.cover img{display:block;width:100%;height:auto}
+.cstats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
+.cstats b{display:block;font:800 30px Alexandria;color:var(--goldd)}
+.cstats span{color:var(--mute);font-size:15px}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.brands li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);background:var(--soft)}
+.btn.ghost2{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:760px){.cat .wrap{grid-template-columns:1fr}.cover{max-width:240px;margin-inline:auto}}
+</style>
+<section class="cat band" id="catalog"><div class="wrap">
+  <a class="cover" href="https://ali-shibadah.github.io/catalog-2027.pdf" aria-label="افتح كتالوج المنتجات 2027"><img src="catalog-cover.jpg" width="496" height="702" alt="غلاف كتالوج منتجات الذكاء للحلول البرمجية 2027"></a>
+  <div>
+    <h2>كتالوج المنتجات 2027</h2>
+    <p class="lead">كل المنتجات اللي نوفّرها ونركّبها بكتالوج واحد: كاميرات المراقبة التناظرية والشبكية وأجهزة التسجيل، السويتشات والراوترات، الهارديسكات، كاميرات السيارات، أجهزة المنزل الذكي، والراكات.</p>
+    <div class="cstats"><div><b>565</b><span>منتج</span></div><div><b>9</b><span>أقسام</span></div><div><b>4</b><span>علامات عالمية</span></div></div>
+    <ul class="brands"><li>Hikvision</li><li>EZVIZ</li><li>TP-Link</li><li>AZDOME</li></ul>
+    <div class="btns"><a class="btn" href="https://ali-shibadah.github.io/catalog-2027.pdf">تصفّح الكتالوج (PDF)</a><a class="btn ghost2" href="#contact">اطلب منتج</a></div>
   </div>
 </div></section>
 
