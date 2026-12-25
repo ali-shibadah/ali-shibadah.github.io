@@ -4,318 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الذكاء للحلول البرمجية</title>
+<meta name="description" content="شركة الذكاء للحلول البرمجية والطاقة الشمسية في النجف: برمجيات، كاميرات مراقبة، شبكات، منازل ذكية، إنذار حريق، بوابات إلكترونية، وطاقة شمسية.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Alexandria:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, technical, warm Iraqi business profile
-   IDEA: the logo's orbit — every service is a satellite circling one core
-   PICTURE: large night-navy orbit scene with the ذ core and service satellites
-   COLOUR and TYPE: brand navy dominant, white support, cyan accent; Alexandria titles, Plex Sans Arabic body
-   LAYOUT: full-width navy hero, white service field, navy contact band at the end */
-:root{color-scheme:light dark;--navy:#11131e;--deep:#0b0c14;--cyan:#07b6d5;--gold:#8c1d40;--goldt:#b9bec9;--silver:#b9bec9;--goldd:light-dark(#8c1d40,#e490a6);--sw:var(--gold);--sec:var(--gold);--sol:var(--gold);--bg:light-dark(#ffffff,#0e1018);--soft:light-dark(#f5f6f8,#171925);--ink:light-dark(#11131e,#eef0f4);--mute:light-dark(#555866,#a9acb8);--line:light-dark(#dfe2e8,#2c2f3c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: assured, technical, local. IDEA: the logo's orbit — one core, many services circling it.
+   PICTURE: a large orbital diagram in the hero; small orbit glyphs mark every section.
+   COLOUR: night #11131e (logo ground), burgundy #8c1d40, silver #b9bec9, paper #f3f4f7, ink #1b1e2b.
+   TYPE: Reem Kufi (geometric Kufic, echoes the ذ mark) for display; IBM Plex Sans Arabic for text.
+   LAYOUT: right-aligned editorial columns, full-bleed bands alternating night and paper. */
+:root{--night:#11131e;--night2:#181b2a;--burg:#8c1d40;--burg2:#a8304f;--rose:#e08aa2;--silver:#b9bec9;--paper:#f3f4f7;--ink:#1b1e2b;--mute:#5b6072;--line:#dcdfe6;--k:"Reem Kufi","IBM Plex Sans Arabic",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.25;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--k);font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,48px)}
+h3{font-size:21px}
+p{margin:0}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
-.lead{color:var(--mute);max-width:62ch;margin:12px 0 0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dark{background:var(--night);color:#eef0f5}
+.lead{color:var(--mute);max-width:60ch;margin-top:14px;font-size:18px}
+.dark .lead{color:#b4b9c7}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--burg);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--burg2)}
+.btn.line{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.glyph{display:inline-block;width:34px;height:34px;flex:none}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orb" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="6.5" fill="currentColor"/><circle cx="33.5" cy="17" r="3.6" fill="#fff" stroke="#11131e" stroke-width="1.4"/></symbol>
+</svg>
 
 <style>
-.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Alexandria;font-weight:800;font-size:22px;line-height:1.15;color:#fff}
+.top{position:sticky;top:0;z-index:20;background:rgba(17,19,30,.94);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{display:block}
-.brand span{border-inline-start:1.5px solid #ffffff26;padding-inline-start:12px}
-.brand small{display:block;font:500 13px "IBM Plex Sans Arabic";color:#c4c7d2;letter-spacing:.2px}
-nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#e2e4ea}
-nav a:hover,nav a:focus-visible{background:#ffffff14;color:#fff;outline:none}
-@media(max-width:760px){nav{width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+.brand b{font:700 22px/1.1 var(--k);display:block}
+.brand small{display:block;font-size:12.5px;color:var(--silver)}
+.top nav{display:flex;gap:2px;margin-inline-start:auto}
+.top nav a{text-decoration:none;color:#c9cdd8;font-size:15px;padding:10px 12px;border-radius:8px}
+.top nav a:hover{color:#fff;background:#ffffff10}
+.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:960px){.top nav{order:3;width:100%;overflow-x:auto;margin:0 0 8px;scrollbar-width:none}.top nav a{flex:none}.top .btn{margin-inline-start:auto}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home" aria-label="الذكاء للحلول البرمجية">
-    <img src="mark-burg.png" width="34" height="47" alt="">
-    <span>الذكاء<small>للحلول البرمجية</small></span>
-  </a>
-  <nav aria-label="أقسام الموقع">
-    <a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#sectors">لمن نعمل</a><a href="#method">طريقة العمل</a><a href="#showroom">المعرض</a><a href="#catalog">الكتالوج</a><a href="#partners">شركاؤنا</a><a href="#contact">تواصل معنا</a>
-  </nav>
+  <a class="brand" href="#home" aria-label="الذكاء للحلول البرمجية، الرئيسية"><img src="mark-burg.png" width="31" height="43" alt=""><span><b>الذكاء</b><small>للحلول البرمجية والطاقة الشمسية</small></span></a>
+  <nav aria-label="أقسام الموقع"><a href="#services">خدماتنا</a><a href="#solar">الطاقة الشمسية</a><a href="#catalog">الكتالوج</a><a href="#method">طريقة العمل</a><a href="#partners">شركاؤنا</a><a href="#contact">تواصل معنا</a></nav>
+  <a class="btn" href="https://wa.me/9647731192223">واتساب</a>
 </div></header>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 20% 30%,#2e1220 0,var(--navy) 45%,var(--deep) 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.15}
-.hero h1 span{display:block;font-size:.5em;color:var(--goldt);margin-top:10px}
-.hero p{color:#d4d6de;max-width:52ch;margin:18px 0 26px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:#ffffff}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff55}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.orbit{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
-.orbit svg{width:100%;height:100%;display:block}
-.spin{transform-origin:300px 300px;animation:spin 70s linear infinite}
-.spin .sat{animation:spin 70s linear infinite reverse;transform-box:fill-box;transform-origin:center}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;color:#d4d6de;font-size:14px}
-.stats b{display:block;font:800 26px Alexandria;color:var(--goldt)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:420px;order:-1}}
+.hero{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,7vw,84px);line-height:1.12;font-weight:700}
+.hero h1 span{display:block;color:var(--silver);font-weight:500}
+.hero .lead{font-size:19px;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid #ffffff1c;color:#b4b9c7;font-size:15px}
+.facts b{display:block;font:700 30px/1.1 var(--k);color:#fff}
+.orbit{width:100%;max-width:600px;margin-inline:auto;aspect-ratio:1}
+.orbit svg{width:100%;height:100%;display:block;overflow:visible}
+.orbit text{font:500 17px "IBM Plex Sans Arabic",sans-serif;fill:#d6d9e2}
+.sat{transform-origin:300px 300px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:420px;order:-1;margin-bottom:8px}.orbit text{font-size:21px}}
 </style>
-<section class="hero band" id="home"><div class="wrap">
+<section class="hero dark" id="home"><div class="wrap">
   <div>
-    <h1>نربط التقنية بكل ما تحتاجه مؤسستك<span>برمجيات · أمن · أنظمة ذكية · طاقة</span></h1>
-    <p>الذكاء للحلول البرمجية شركة عراقية مقرّها النجف، تقدّم حلولاً تقنية متكاملة للشركات والدوائر الحكومية والمنازل: من تطوير التطبيقات والمواقع وأنظمة الحسابات، إلى كاميرات المراقبة وإنذار الحريق والشبكات والمنازل الذكية والطاقة الشمسية.</p>
-    <div class="btns"><a class="btn" href="#services">استعرض خدماتنا</a><a class="btn ghost" href="#contact">اطلب استشارة</a></div>
-    <div class="stats"><div><b>10</b>مجالات خدمة</div><div><b>3</b>أقسام رئيسية</div><div><b>جهة واحدة</b>للتنفيذ والصيانة</div></div>
+    <h1>حلول اليوم<span>لمستقبل الغد</span></h1>
+    <p class="lead">شركة عراقية من النجف تجمع البرمجيات والأمن والطاقة تحت سقف واحد. نصمّم ونركّب ونبرمج ونصون، للشركات والدوائر الحكومية والبيوت.</p>
+    <div class="cta"><a class="btn" href="#contact">اطلب عرض سعر</a><a class="btn line" href="#catalog">تصفّح الكتالوج</a></div>
+    <div class="facts"><div><b>6</b>مجالات عمل</div><div><b>565</b>منتج بالكتالوج</div><div><b>جهة واحدة</b>من الدراسة إلى الصيانة</div></div>
   </div>
   <div class="orbit">
-    <svg viewBox="0 0 600 600" role="img" aria-label="شعار الذكاء تحيط به خدمات الشركة">
-      <defs>
-        <radialGradient id="core" cx="40%" cy="35%"><stop offset="0" stop-color="#1b3f7a"/><stop offset="1" stop-color="#0a1a35"/></radialGradient>
-        <radialGradient id="glow"><stop offset="0" stop-color="#8c1d40" stop-opacity=".45"/><stop offset="1" stop-color="#8c1d40" stop-opacity="0"/></radialGradient>
-        <g id="s"><circle r="34" fill="#1a1c28" stroke="#07b6d5" stroke-width="2"/></g>
-      </defs>
-      <circle cx="300" cy="300" r="290" fill="url(#glow)"/>
-      <circle cx="300" cy="300" r="235" fill="none" stroke="#ffffff22" stroke-dasharray="2 8"/>
-      <circle cx="300" cy="300" r="165" fill="none" stroke="#b9bec955"/>
-      <g class="spin" id="sats"></g>
-      <clipPath id="cc"><circle cx="300" cy="300" r="140"/></clipPath>
-      <circle cx="300" cy="300" r="142" fill="#11131e" stroke="#b02852" stroke-width="3"/>
-      <image href="logo-burg.png" x="160" y="160" width="280" height="280" clip-path="url(#cc)"/>
+    <svg viewBox="0 0 600 600" role="img" aria-label="شعار الذكاء في المركز وحوله مجالات العمل الستة">
+      <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8c1d40" stop-opacity=".42"/><stop offset="1" stop-color="#8c1d40" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="300" cy="300" r="300" fill="url(#g)"/>
+      <circle cx="300" cy="300" r="250" fill="none" stroke="#b9bec9" stroke-opacity=".22"/>
+      <circle cx="300" cy="300" r="178" fill="none" stroke="#b9bec9" stroke-opacity=".38" stroke-dasharray="2 7"/>
+      <circle cx="300" cy="300" r="104" fill="none" stroke="#8c1d40" stroke-width="3"/>
+      <g class="sat"><circle cx="300" cy="196" r="9" fill="#fff"/></g>
+      <circle cx="300" cy="300" r="78" fill="#181b2a" stroke="#ffffff1f"/>
+      <image href="mark-burg.png" x="268" y="256" width="64" height="88"/>
+      <g id="nodes"></g>
     </svg>
   </div>
 </div></section>
 
 <style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-.vals{display:grid;gap:14px;margin:0;padding:0;list-style:none}
-.vals li{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-inline-start:4px solid var(--gold)}
-.vals b{display:block;font-family:Alexandria;font-size:18px;margin-bottom:4px}
-.vals span{color:var(--mute);font-size:16px}
-@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;padding-block:22px}
+.strip p{color:var(--mute);font-size:15px;margin-inline-end:auto}
+.logos{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap}
+.logos img{display:block;height:34px;width:auto}
+.logos img.round{height:56px;border-radius:50%}
+.brands{color:var(--ink);font:600 15px var(--k);direction:ltr;word-spacing:14px}
 </style>
-<section class="about band" id="about"><div class="wrap">
+<div class="strip"><div class="wrap">
+  <p>وكلاء ومورّدون معتمدون لعلامات عالمية</p>
+  <div class="logos"><img class="round" src="partner-dar-alhafidh.png" width="56" height="56" alt="دار الحافظ"><img src="partner-aiko.png" width="128" height="34" alt="AIKO"><img src="partner-solplanet.png" width="134" height="34" alt="Solplanet"><span class="brands">Hikvision EZVIZ TP-Link AZDOME</span></div>
+</div></div>
+
+<style>
+.svc-list{margin-top:44px;border-top:2px solid var(--ink)}
+.svc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1fr);gap:14px 40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc h3{display:flex;align-items:center;gap:12px;font-size:24px}
+.svc h3 .glyph{color:var(--burg);width:30px;height:30px}
+.svc p{color:var(--mute)}
+.svc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14.5px}
+@media(max-width:860px){.svc{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <div class="head"><svg class="glyph" style="color:var(--burg)"><use href="#orb"/></svg><h2>ستة مجالات، فريق واحد</h2></div>
+  <p class="lead">كل مجال عندنا إله فنيين متخصصين، وكلها تشتغل سوية. فإذا تحتاج كاميرات وشبكة ونظام حسابات، تتعامل ويّا جهة وحدة.</p>
+  <div class="svc-list" id="svcs"></div>
+</div></section>
+
+<style>
+.solar{background:var(--burg);color:#fff;position:relative;overflow:hidden}
+.solar::after{content:"";position:absolute;inset-inline-start:-160px;top:-160px;width:520px;height:520px;border-radius:50%;border:1.5px solid #ffffff30;box-shadow:0 0 0 70px #ffffff08,0 0 0 140px #ffffff06;pointer-events:none}
+.solar .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.solar .lead{color:#f3d6de}
+.perks{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.perks li{background:#00000024;border:1px solid #ffffff26;border-radius:18px;padding:18px 20px}
+.perks b{display:block;font:600 19px var(--k);margin-bottom:2px}
+.perks span{color:#f3d6de;font-size:15.5px}
+.solar .btn{background:#fff;color:var(--burg);margin-top:26px}
+@media(max-width:860px){.solar .wrap{grid-template-columns:1fr}}
+</style>
+<section class="solar band" id="solar"><div class="wrap">
   <div>
-    <h2>من نحن</h2>
-    <p class="lead">نحن فريق متخصص في تصميم وتنفيذ الحلول التقنية، نؤمن بأن المؤسسة الحديثة تحتاج شريكاً واحداً يفهم البرمجيات والأجهزة والبنية التحتية معاً. لذلك جمعنا تحت سقف واحد تطوير البرمجيات، والأمن السيبراني، وأنظمة المراقبة والسلامة، والشبكات، والمنازل الذكية، وحلول الطاقة الشمسية.</p>
-    <p class="lead">نبدأ من دراسة احتياج العميل، ثم نصمم الحل المناسب لميزانيته، وننفّذه ونتابعه بعد التسليم بالدعم والصيانة. ولدينا معرض خاص في النجف لعرض المنتجات والأجهزة التي نعمل بها.</p>
+    <div class="head"><svg class="glyph" style="color:#fff"><use href="#orb"/></svg><h2>كهرباء من الشمس، وبالتقسيط</h2></div>
+    <p class="lead">منظومات شمسية للبيوت والمشاريع بألواح AIKO وانفرترات Solplanet، مع الدراسة والتركيب والضمان. نحن وكلاء شركة دار الحافظ لألواح AIKO العالمية.</p>
+    <a class="btn" href="https://wa.me/9647731192223?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%D8%B7%D8%A7%D9%82%D8%A9%20%D8%B4%D9%85%D8%B3%D9%8A%D8%A9">اطلب عرض منظومة</a>
   </div>
-  <ul class="vals">
-    <li><b>رؤيتنا</b><span>أن نكون الخيار الأول في العراق لكل من يبحث عن حل تقني متكامل وموثوق.</span></li>
-    <li><b>رسالتنا</b><span>تقديم حلول برمجية وتقنية عملية تسهّل العمل وتحمي الممتلكات وتخفض التكاليف.</span></li>
-    <li><b>قيمنا</b><span>الوضوح مع العميل، الجودة في التنفيذ، الالتزام بالمواعيد، والدعم بعد البيع.</span></li>
+  <ul class="perks">
+    <li><b>تقسيط عبر المصرف</b><span>بالتعاون مع مصرف الخليج التجاري ضمن مبادرة البنك المركزي العراقي.</span></li>
+    <li><b>عروض جاهزة للبيوت</b><span>منظومات 20 و30 و40 أمبير، أو تصميم حسب حمل بيتك أو مشروعك.</span></li>
+    <li><b>منتج أصلي وضمان حقيقي</b><span>ألواح AIKO عن طريق الوكيل المعتمد، وانفرترات Solplanet.</span></li>
   </ul>
 </div></section>
 
 <style>
-.svc{background:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:32px}
-.card{--c:var(--gold);background:var(--bg);border:1px solid var(--line);border-bottom:4px solid var(--c);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.card[hidden]{display:none}
-.ic{width:52px;height:52px;border-radius:14px;background:var(--gold);box-shadow:none;display:grid;place-items:center}
-.ic svg{width:28px;height:28px;stroke:#ffffff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card p{margin:0;color:var(--mute);font-size:16px}
-.card ul{margin:4px 0 0;padding-inline-start:18px;color:var(--mute);font-size:15px}
-.group{display:inline-block;font-size:14px;color:var(--goldd);font-weight:700}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.chips button{--c:var(--gold);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--c);background:var(--bg);color:var(--ink);font:500 15px "IBM Plex Sans Arabic";cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.chips button i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.chips button[aria-pressed=true]{background:var(--gold);color:#ffffff;border-color:var(--gold)}
-.chips button:focus-visible{outline:3px solid var(--goldt);outline-offset:2px}
+.sect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:2px solid var(--ink)}
+.sect div{padding:26px 0 0;padding-inline-end:28px}
+.sect div+div{padding-inline-start:28px;border-inline-start:1px solid var(--line)}
+.sect p{color:var(--mute);margin-top:8px}
+@media(max-width:760px){.sect{grid-template-columns:1fr}.sect div,.sect div+div{padding:22px 0;border:0;border-bottom:1px solid var(--line)}}
 </style>
-<section class="svc band" id="services"><div class="wrap">
-  <h2>خدماتنا</h2>
-  <p class="lead">عشرة مجالات بثلاثة أقسام: البرمجيات والأنظمة الذكية، الأمن والمراقبة، والطاقة الشمسية.</p>
-  <div class="chips" id="chips" role="group" aria-label="تصفية الخدمات"></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<style>
-.sec .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
-.sec .it{border-top:4px solid var(--c,var(--gold));padding-top:16px}
-.sec .it p{color:var(--mute);margin:6px 0 0;font-size:16px}
-</style>
-<section class="sec band" id="sectors"><div class="wrap">
-  <h2>لمن نعمل</h2>
-  <div class="row">
-    <div class="it" style="--c:var(--gold)"><h3>الشركات والقطاع الخاص</h3><p>أنظمة حسابات ومخازن، شبكات داخلية، كاميرات، إنذار حريق وبوابات دخول للمكاتب والمعامل والمحلات.</p></div>
-    <div class="it" style="--c:var(--gold)"><h3>الدوائر والمؤسسات الحكومية</h3><p>شبكات اتصال داخلية، أنظمة مراقبة وسلامة، بوابات إلكترونية وحلول أمن المعلومات.</p></div>
-    <div class="it" style="--c:var(--gold)"><h3>المنازل</h3><p>منازل ذكية، كاميرات مراقبة، ومنظومات طاقة شمسية توفّر الكهرباء وتقلل الاعتماد على المولدات.</p></div>
+<section class="band" id="sectors" style="padding-bottom:0"><div class="wrap">
+  <div class="head"><svg class="glyph" style="color:var(--burg)"><use href="#orb"/></svg><h2>لمن نشتغل</h2></div>
+  <div class="sect">
+    <div><h3>الشركات والقطاع الخاص</h3><p>أنظمة حسابات ومخازن، شبكات داخلية، كاميرات، إنذار حريق، وبوابات دخول للمكاتب والمعامل والمحلات.</p></div>
+    <div><h3>الدوائر الحكومية</h3><p>شبكات اتصال داخلية، أنظمة مراقبة وسلامة، بوابات إلكترونية، وحماية للمعلومات.</p></div>
+    <div><h3>البيوت</h3><p>منازل ذكية، كاميرات تشوفها من موبايلك، ومنظومات شمسية تقلل الاعتماد على المولدة.</p></div>
   </div>
 </div></section>
 
 <style>
-.method{background:var(--navy);color:#fff}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:s}
-.steps li{counter-increment:s;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:20px}
-.steps li::before{content:counter(s,arabic-indic);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#ffffff;font:800 18px Alexandria;margin-bottom:10px}
-.steps p{margin:4px 0 0;color:#d4d6de;font-size:16px}
-.method .lead{color:#d4d6de}
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:21px;inset-inline:22px;border-top:1.5px dashed var(--silver)}
+.steps li{counter-increment:s;position:relative;padding-inline-end:18px}
+.steps li::before{content:counter(s,arabic-indic);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--night);color:#fff;font:700 19px var(--k);margin-bottom:16px;box-shadow:0 0 0 6px var(--paper)}
+.steps li:last-child::before{background:var(--burg)}
+.steps p{color:var(--mute);font-size:15.5px;margin-top:4px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:22px}.steps::before{top:22px;bottom:22px;inset-inline:21px auto;border-top:0;border-inline-start:1.5px dashed var(--silver)}.steps li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.steps li::before{grid-row:span 2;margin:0}}
 </style>
-<section class="method band" id="method"><div class="wrap">
-  <h2>كيف نعمل</h2>
-  <p class="lead">خطوات واضحة من أول اتصال حتى ما بعد التسليم.</p>
+<section class="band" id="method"><div class="wrap">
+  <div class="head"><svg class="glyph" style="color:var(--burg)"><use href="#orb"/></svg><h2>من أول اتصال لحد الصيانة</h2></div>
   <ol class="steps">
-    <li><h3>الاستماع</h3><p>نفهم طبيعة عملك واحتياجك وميزانيتك.</p></li>
-    <li><h3>الكشف والدراسة</h3><p>زيارة الموقع ودراسة فنية للحل الأنسب.</p></li>
-    <li><h3>العرض</h3><p>عرض سعر مفصّل وواضح بالدينار العراقي.</p></li>
-    <li><h3>التنفيذ</h3><p>تركيب أو برمجة وفق جدول زمني متفق عليه.</p></li>
-    <li><h3>التدريب والدعم</h3><p>تدريب المستخدمين، ثم صيانة ومتابعة مستمرة.</p></li>
+    <li><h3>نسمعك</h3><p>نفهم شغلك واحتياجك وميزانيتك.</p></li>
+    <li><h3>نكشف</h3><p>زيارة للموقع ودراسة فنية للحل الأنسب.</p></li>
+    <li><h3>نسعّر</h3><p>عرض سعر مفصّل وواضح بالدينار العراقي.</p></li>
+    <li><h3>ننفّذ</h3><p>تركيب أو برمجة حسب جدول متفق عليه.</p></li>
+    <li><h3>نبقى وياك</h3><p>تدريب، وبعدها صيانة ومتابعة مستمرة.</p></li>
   </ol>
 </div></section>
 
 <style>
-.show .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.room{aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--soft)}
-.room svg{width:100%;height:100%;display:block}
-@media(max-width:820px){.show .wrap{grid-template-columns:1fr}}
-</style>
-<section class="show band" id="showroom"><div class="wrap">
-  <div class="room"><svg viewBox="0 0 480 300" role="img" aria-label="رسم توضيحي لمعرض الشركة">
-    <rect width="480" height="300" fill="#11131e"/><rect y="210" width="480" height="90" fill="#0b0c14"/>
-    <g fill="#1c1e2b"><rect x="30" y="70" width="120" height="140" rx="6"/><rect x="180" y="50" width="120" height="160" rx="6"/><rect x="330" y="70" width="120" height="140" rx="6"/></g>
-    <g fill="#a8324f" opacity=".95"><rect x="48" y="90" width="84" height="56" rx="3" transform="skewY(-6)"/><rect x="48" y="160" width="84" height="16" rx="3"/></g>
-    <g stroke="#b9bec9" stroke-width="3" fill="none"><circle cx="240" cy="100" r="22"/><path d="M228 100h24M240 88v24"/><rect x="210" y="140" width="60" height="44" rx="6"/></g>
-    <g fill="#b9bec9"><circle cx="370" cy="110" r="14"/><rect x="388" y="104" width="40" height="12" rx="6"/><rect x="350" y="150" width="80" height="34" rx="6" fill="#ffffff22"/></g>
-    <circle cx="60" cy="236" r="40" fill="#a8324f" opacity=".12"/><circle cx="420" cy="250" r="55" fill="#a8324f" opacity=".08"/>
-  </svg></div>
-  <div>
-    <h2>معرض الشركة</h2>
-    <p class="lead">زورونا في معرضنا بالنجف لمشاهدة الأجهزة على أرض الواقع: ألواح وبطاريات ومنظومات الطاقة الشمسية، كاميرات المراقبة وأجهزة التسجيل، أنظمة إنذار الحريق، البوابات الإلكترونية، وأجهزة المنزل الذكي، مع شرح مباشر من فريقنا الفني.</p>
-    <div class="btns" style="margin-top:22px"><a class="btn" href="#contact">موقع المعرض</a></div>
-  </div>
-</div></section>
-
-<style>
-.cat .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.cover{display:block;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);border:1px solid var(--line);transform:rotate(-2deg);transition:transform .3s}
-.cover:hover,.cover:focus-visible{transform:rotate(0)}
-.cover img{display:block;width:100%;height:auto}
-.cstats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
-.cstats b{display:block;font:800 30px Alexandria;color:var(--goldd)}
-.cstats span{color:var(--mute);font-size:15px}
-.brands{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
-.brands li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);background:var(--soft)}
-.btn.ghost2{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.cat .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.cover{display:block;position:relative}
+.cover img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff18}
+.cover::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:10px;border:1.5px solid var(--burg2)}
+.cstats{display:flex;gap:16px 36px;flex-wrap:wrap;margin:26px 0;color:#b4b9c7;font-size:15px}
+.cstats b{display:block;font:700 34px/1.1 var(--k);color:#fff}
+.cat .btn.line{color:#fff}
+.cat .row{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.cat .wrap{grid-template-columns:1fr}.cover{max-width:240px;margin-inline:auto}}
 </style>
-<section class="cat band" id="catalog"><div class="wrap">
-  <a class="cover" href="https://ali-shibadah.github.io/catalog-2027.pdf" aria-label="افتح كتالوج المنتجات 2027"><img src="catalog-cover.jpg" width="496" height="702" alt="غلاف كتالوج منتجات الذكاء للحلول البرمجية 2027"></a>
+<section class="cat dark band" id="catalog"><div class="wrap">
+  <a class="cover" href="https://ali-shibadah.github.io/catalog-2027.pdf" aria-label="افتح كتالوج المنتجات 2027"><img src="catalog-cover.jpg" width="496" height="702" alt="غلاف كتالوج منتجات الذكاء 2027"></a>
   <div>
-    <h2>كتالوج المنتجات 2027</h2>
-    <p class="lead">كل المنتجات اللي نوفّرها ونركّبها بكتالوج واحد: كاميرات المراقبة التناظرية والشبكية وأجهزة التسجيل، السويتشات والراوترات، الهارديسكات، كاميرات السيارات، أجهزة المنزل الذكي، والراكات.</p>
-    <div class="cstats"><div><b>565</b><span>منتج</span></div><div><b>9</b><span>أقسام</span></div><div><b>4</b><span>علامات عالمية</span></div></div>
-    <ul class="brands"><li>Hikvision</li><li>EZVIZ</li><li>TP-Link</li><li>AZDOME</li></ul>
-    <div class="btns"><a class="btn" href="https://ali-shibadah.github.io/catalog-2027.pdf">تصفّح الكتالوج (PDF)</a><a class="btn ghost2" href="#contact">اطلب منتج</a></div>
+    <div class="head"><svg class="glyph" style="color:var(--rose)"><use href="#orb"/></svg><h2>كتالوج المنتجات 2027</h2></div>
+    <p class="lead">كاميرات المراقبة التناظرية والشبكية وأجهزة التسجيل، السويتشات والراوترات، الهارديسكات، كاميرات السيارات، أجهزة المنزل الذكي، والراكات. كلها بكتالوج واحد.</p>
+    <div class="cstats"><div><b>565</b>منتج</div><div><b>9</b>أقسام</div><div><b>4</b>علامات عالمية</div></div>
+    <div class="row"><a class="btn" href="https://ali-shibadah.github.io/catalog-2027.pdf">افتح الكتالوج</a><a class="btn line" href="#contact">اطلب منتج</a></div>
   </div>
 </div></section>
 
 <style>
-.partners{background:var(--soft)}
-.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
-.pcard{background:var(--bg);border:1px solid var(--line);border-bottom:4px solid var(--gold);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.plogo{height:150px;display:grid;place-items:center}
-.plogo img{width:140px;height:140px;border-radius:50%;display:block}
-.plogo.lg{width:100%;background:#fff;border-radius:14px;border:1px solid var(--line)}
-.plogo.lg img{width:auto;height:auto;max-width:72%;max-height:56px;border-radius:0}
-.wm{font:800 34px/1 Alexandria,"IBM Plex Sans Arabic",sans-serif;letter-spacing:.5px;color:var(--ink);direction:ltr}
-.wm small{display:block;font:500 13px "IBM Plex Sans Arabic";color:var(--mute);margin-top:8px;letter-spacing:0}
-.pcard p{margin:0;color:var(--mute);font-size:15px}
-.ptag{font-size:13px;font-weight:700;color:var(--goldd)}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.pcard{padding:28px;display:flex;flex-direction:column;gap:8px}
+.pcard+.pcard{border-inline-start:1px solid var(--line)}
+.plogo{height:110px;display:flex;align-items:center;margin-bottom:8px}
+.plogo img{display:block;max-height:52px;width:auto;max-width:80%}
+.plogo img.round{max-height:104px;border-radius:50%}
+.pcard small{color:var(--burg);font-weight:600;font-size:14px}
+.pcard p{color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.plist{grid-template-columns:1fr}.pcard+.pcard{border-inline-start:0;border-top:1px solid var(--line)}}
 </style>
-<section class="partners band" id="partners"><div class="wrap">
-  <h2>شركاؤنا</h2>
-  <p class="lead">نعمل مع علامات ووكالات معروفة في قطاع الطاقة الشمسية حتى نضمن للزبون منتجاً أصلياً وضماناً حقيقياً.</p>
+<section class="band" id="partners"><div class="wrap">
+  <div class="head"><svg class="glyph" style="color:var(--burg)"><use href="#orb"/></svg><h2>شركاؤنا</h2></div>
   <div class="plist">
-    <article class="pcard"><div class="plogo"><img src="partner-dar-alhafidh.png" width="140" height="140" alt="شعار شركة دار الحافظ لحلول الطاقة الشمسية"></div><span class="ptag">وكيل معتمد</span><h3>شركة دار الحافظ</h3><p>حلول الطاقة الشمسية، ونحن وكلاؤها لألواح AIKO.</p></article>
-    <article class="pcard"><div class="plogo lg"><img src="partner-aiko.png" width="196" height="52" alt="شعار AIKO"></div><span class="ptag">ألواح شمسية</span><h3>AIKO</h3><p>ألواح شمسية عالمية عالية الكفاءة.</p></article>
-    <article class="pcard"><div class="plogo lg"><img src="partner-solplanet.png" width="196" height="50" alt="شعار Solplanet"></div><span class="ptag">انفرترات</span><h3>Solplanet</h3><p>انفرترات للمنظومات المنزلية والتجارية.</p></article>
+    <article class="pcard"><div class="plogo"><img class="round" src="partner-dar-alhafidh.png" width="104" height="104" alt="شعار شركة دار الحافظ"></div><small>وكيل معتمد</small><h3>شركة دار الحافظ</h3><p>حلول الطاقة الشمسية، ونحن وكلاؤها لألواح AIKO.</p></article>
+    <article class="pcard"><div class="plogo"><img src="partner-aiko.png" width="196" height="52" alt="شعار AIKO"></div><small>ألواح شمسية</small><h3>AIKO</h3><p>ألواح شمسية عالمية عالية الكفاءة.</p></article>
+    <article class="pcard"><div class="plogo"><img src="partner-solplanet.png" width="196" height="50" alt="شعار Solplanet"></div><small>انفرترات</small><h3>Solplanet</h3><p>انفرترات للمنظومات المنزلية والتجارية.</p></article>
   </div>
 </div></section>
 
 <style>
-.contact{background:var(--deep);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.info{display:grid;gap:14px;margin-top:24px}
-.info div{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:18px 20px}
-.info small{display:block;color:var(--goldt);font-weight:700;font-size:14px}
-.info b{font-size:19px}
-.phone{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-form{display:grid;gap:12px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:20px;padding:22px}
-label{font-size:15px;color:#d4d6de;display:grid;gap:6px}
-input,select,textarea{font:16px "IBM Plex Sans Arabic";padding:12px 14px;border-radius:10px;border:1px solid #ffffff33;background:#11131e;color:#fff;min-height:48px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--goldt);outline-offset:1px}
-#out{display:none;background:#11131e;border:1px dashed var(--goldt);border-radius:12px;padding:14px;font-size:15px;white-space:pre-wrap}
-button.btn{border:0;cursor:pointer;font:700 16px "IBM Plex Sans Arabic"}
-@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.info{margin-top:28px;display:grid;gap:4px}
+.info div{padding:16px 0;border-bottom:1px solid #ffffff1c}
+.info small{display:block;color:var(--silver);font-size:14px}
+.info b{font-weight:500;font-size:19px}
+.phone{direction:ltr;unicode-bidi:isolate;white-space:nowrap;text-decoration:none;font:600 24px var(--k)}
+form{background:var(--night2);border:1px solid #ffffff1c;border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form h3{font-size:24px}
+label{display:grid;gap:6px;font-size:15px;color:#c9cdd8}
+input,select,textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:#fff;background:var(--night);border:1px solid #ffffff2a;border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{resize:vertical}
+.err{color:var(--rose);font-size:14px;min-height:1em}
+#out{display:none;border:1px dashed var(--rose);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
 </style>
-<section class="contact band" id="contact"><div class="wrap">
+<section class="contact dark band" id="contact"><div class="wrap">
   <div>
-    <h2>تواصل معنا</h2>
-    <p class="lead" style="color:#d4d6de">نسعد باستقبال استفساراتكم وطلبات الكشف والتسعير.</p>
+    <div class="head"><svg class="glyph" style="color:var(--rose)"><use href="#orb"/></svg><h2>تعال زورنا أو راسلنا</h2></div>
+    <p class="lead">بالمعرض تشوف الأجهزة على أرض الواقع، الألواح والكاميرات والبوابات وأجهزة المنزل الذكي، وفريقنا يشرح لك.</p>
     <div class="info">
-      <div><small>العنوان</small><b>النجف، حي العدالة، شارع الجنسية، مقابل مطعم كريم</b></div>
-      <div><small>الهاتف وواتساب</small><b><a class="phone" href="tel:+9647731192223">0773 119 2223</a></b></div>
+      <div><small>المعرض</small><b>النجف، حي العدالة، شارع الجنسية، مقابل مطعم كريم</b></div>
+      <div><small>الهاتف وواتساب</small><a class="phone" href="tel:+9647731192223">0773 119 2223</a></div>
     </div>
-    <div class="btns" style="margin-top:18px"><a class="btn" href="https://wa.me/9647731192223">مراسلة على واتساب</a></div>
+    <a class="btn" style="margin-top:24px" href="https://wa.me/9647731192223">راسلنا على واتساب</a>
   </div>
-  <form id="f">
+  <form id="f" novalidate>
     <h3>اطلب عرض سعر</h3>
-    <label>الاسم<input id="n" required autocomplete="name"></label>
-    <label>رقم الهاتف<input id="p" required inputmode="tel" autocomplete="tel"></label>
+    <label>الاسم<input id="n" autocomplete="name"></label>
+    <label>رقم الهاتف<input id="p" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></label>
     <label>الخدمة المطلوبة<select id="sv"></select></label>
-    <label>تفاصيل الطلب<textarea id="m" rows="3"></textarea></label>
-    <button class="btn" type="submit">تجهيز الرسالة</button>
+    <label>التفاصيل<textarea id="m" rows="3" placeholder="مثلاً: 8 كاميرات لمخزن، أو منظومة 30 أمبير لبيت"></textarea></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="btn" type="submit">جهّز الرسالة</button>
     <div id="out" aria-live="polite"></div>
   </form>
 </div></section>
 
 <style>
-footer{background:#0b0c14;color:#9a9daa;font-size:14px;padding:22px max(5vw,16px);text-align:center}
+footer{background:#0c0e17;color:#8e93a3;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding-block:28px}
+footer b{color:#fff;font:600 17px var(--k)}
+footer .c{margin-inline-start:auto}
 </style>
-<footer>© <span id="y"></span> الذكاء للحلول البرمجية — النجف، العراق</footer>
+<footer><div class="wrap"><b>الذكاء… حلول اليوم لمستقبل الغد</b><span>شركة الذكاء للحلول البرمجية والطاقة الشمسية، النجف، العراق</span><span class="c">© <span id="y"></span></span></div></footer>
 
 <script>
 {
-const G={sw:['البرمجيات والأنظمة الذكية','#a8324f'],sec:['الأمن والمراقبة','#a8324f'],sol:['الطاقة الشمسية','#a8324f']};
-const S=[
- ['sw','تطبيقات الموبايل','تطبيقات Android و iOS مخصصة لأعمالك وعملائك.','<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'],
- ['sw','تصميم المواقع الإلكترونية','مواقع تعريفية ومتاجر إلكترونية سريعة ومتوافقة مع الهاتف.','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
- ['sw','أنظمة الحسابات والمخازن','أنظمة ويب لإدارة الحسابات والمخزون والمندوبين والصيانة، مع إدخال المواد بقارئ الباركود.','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/>'],
- ['sec','الأمن السيبراني','حماية الشبكات والبيانات وفحص الثغرات وتأمين الأنظمة.','<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>'],
- ['sec','كاميرات المراقبة CCTV','تصميم وتركيب منظومات مراقبة مع المشاهدة عن بُعد من الهاتف.','<path d="M3 7l13-3 2 6-13 3z"/><path d="M8 12l1 5H4M18 8l3-1"/>'],
- ['sec','أنظمة إنذار الحريق','كواشف دخان وحرارة ولوحات تحكم وفق متطلبات السلامة.','<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z"/>'],
- ['sw','شبكات الاتصال الداخلية','شبكات حاسوب واتصال داخلي للشركات والدوائر الحكومية.','<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>'],
- ['sec','البوابات الإلكترونية','بوابات دخول بالبصمة والبطاقة وأنظمة الحضور والانصراف.','<rect x="4" y="3" width="6" height="18" rx="1"/><path d="M10 12h10M17 9l3 3-3 3"/>'],
- ['sw','المنازل الذكية','تحكّم بالإنارة والأجهزة والأبواب والكاميرات من هاتفك.','<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-5h6v5"/><path d="M10 11a3 3 0 0 1 4 0"/>'],
- ['sol','الطاقة الشمسية','منظومات ألواح وبطاريات وانفرترات للمنازل والمؤسسات مع التركيب والضمان.','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>']
+const G=[
+ ['الحلول البرمجية','تطبيقات موبايل، مواقع إلكترونية، وأنظمة ويب للحسابات والمخازن والمندوبين، مع إدخال المواد بقارئ الباركود.',['تطبيقات Android و iOS','مواقع ومتاجر إلكترونية','أنظمة حسابات ومخازن','الأمن السيبراني']],
+ ['كاميرات المراقبة','تصميم وتركيب منظومات مراقبة تناظرية وشبكية، والمشاهدة عن بُعد من الموبايل.',['كاميرات HD و IP','أجهزة DVR و NVR','كاميرات السيارات']],
+ ['الشبكات والاتصالات','تمديد الشبكات الداخلية للشركات والدوائر، والسويتشات والراوترات وحلول الواي فاي.',['شبكات داخلية','سويتشات وراوترات','راكات']],
+ ['المنزل الذكي','تحكّم بالإنارة والأجهزة والأبواب والكاميرات من موبايلك.',['كاميرات ذكية','أجراس وأقفال ذكية','تحكّم عن بُعد']],
+ ['الإنذار والبوابات','أنظمة إنذار الحريق وفق متطلبات السلامة، وبوابات دخول وأنظمة حضور وانصراف.',['إنذار حريق','بوابات إلكترونية','بصمة وبطاقة']],
+ ['الطاقة الشمسية','منظومات للبيوت والمشاريع بألواح AIKO وانفرترات Solplanet، ويا التركيب والضمان.',['ألواح AIKO','انفرترات Solplanet','تقسيط مصرفي']]
 ];
-document.getElementById('grid').innerHTML=S.map(s=>`<article class="card" data-g="${s[0]}" style="--c:var(--${s[0]})"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${s[3]}</svg></div><span class="group">${G[s[0]][0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
-const chips=document.getElementById('chips');
-chips.innerHTML=`<button type="button" data-f="all" aria-pressed="true"><i></i>الكل</button>`+Object.keys(G).map(k=>`<button type="button" data-f="${k}" aria-pressed="false" style="--c:var(--${k})"><i></i>${G[k][0]}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
- chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
- document.querySelectorAll('#grid .card').forEach(c=>{c.hidden=!(f==='all'||c.dataset.g===f)});});
-const sats=document.getElementById('sats');
-sats.innerHTML=S.map((s,i)=>{const a=i/S.length*2*Math.PI-Math.PI/2,x=300+235*Math.cos(a),y=300+235*Math.sin(a);
- return `<g class="sat"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="32" fill="#8c1d40" stroke="#b9bec9" stroke-width="2"/><svg x="${(x-16).toFixed(1)}" y="${(y-16).toFixed(1)}" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s[3]}</svg></g>`}).join('');
-const sel=document.getElementById('sv');
-sel.innerHTML=Object.keys(G).map(k=>`<optgroup label="${G[k][0]}">`+S.filter(s=>s[0]===k).map(s=>`<option>${s[1]}</option>`).join('')+'</optgroup>').join('')+'<option>أخرى</option>';
+document.getElementById('svcs').innerHTML=G.map(g=>`<article class="svc"><h3><svg class="glyph"><use href="#orb"/></svg>${g[0]}</h3><p>${g[1]}</p><ul>${g[2].map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
+const short=['البرمجيات','المراقبة','الشبكات','المنزل الذكي','الإنذار','الطاقة'];
+document.getElementById('nodes').innerHTML=short.map((t,i)=>{const a=-Math.PI/2+i*Math.PI/3,r=i%2?250:178,x=300+r*Math.cos(a),y=300+r*Math.sin(a);
+ const c=Math.cos(a),anchor=c>0.3?'end':c<-0.3?'start':'middle';
+ const tx=x+(anchor==='end'?-16:anchor==='start'?16:0),ty=y+(anchor==='middle'?(Math.sin(a)>0?36:-20):6);
+ return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#8c1d40" stroke="#e08aa2" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${t}</text>`}).join('');
+const sv=document.getElementById('sv');
+sv.innerHTML=G.map(g=>`<option>${g[0]}</option>`).join('')+'<option>أخرى</option>';
 document.getElementById('y').textContent=new Date().getFullYear();
-const f=document.getElementById('f'),out=document.getElementById('out');
+const f=document.getElementById('f'),out=document.getElementById('out'),err=document.getElementById('err');
+f.addEventListener('input',()=>{err.textContent=''});
 f.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const msg=`مرحباً، أنا ${v('n')}\nرقمي: ${v('p')}\nأرغب بخدمة: ${sel.value}\n${v('m')}`;
+ if(!v('n')||!v('p')){err.textContent='اكتب اسمك ورقم هاتفك حتى نكدر نرد عليك.';return}
+ const msg=`مرحباً، أنا ${v('n')}\nرقمي: ${v('p')}\nالخدمة: ${sv.value}\n${v('m')}`;
  out.style.display='block';out.textContent='';
  const t=document.createElement('div');t.textContent=msg;
- const a=document.createElement('a');a.className='btn';a.style.marginTop='12px';a.href='https://wa.me/9647731192223?text='+encodeURIComponent(msg);a.textContent='إرسال عبر واتساب';
+ const a=document.createElement('a');a.className='btn';a.style.marginTop='14px';a.href='https://wa.me/9647731192223?text='+encodeURIComponent(msg);a.textContent='أرسلها على واتساب';
  out.append(t,a);});
 }
 </script>
